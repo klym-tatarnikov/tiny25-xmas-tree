@@ -6,7 +6,7 @@ A miniature Christmas tree LED decoration powered by an ATtiny25/45/85 microcont
 
 ### Demo Video
 
-![Blink pattern](video.mp4)
+![Blink pattern](video.gif)
 
 ## Features
 
