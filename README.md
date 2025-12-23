@@ -4,6 +4,10 @@ A miniature Christmas tree LED decoration powered by an ATtiny25/45/85 microcont
 
 ![Christmas Tree PCB](board.png)
 
+### Demo Video
+
+https://github.com/user-attachments/assets/video.mp4
+
 ## Features
 
 - **Ultra-low power consumption**: Perfect for CR2032 battery operation
@@ -50,19 +54,19 @@ The PCB is designed in the shape of a Christmas tree and includes mounting holes
 **Critical Fuse Configuration for ATtiny25/45/85:**
 
 ```
-Low Fuse:      0x62
-High Fuse:     0xDF
+Low Fuse:      0x84
+High Fuse:     0xDE
 Extended Fuse: 0xFF
 ```
 
 **Fuse Breakdown:**
 
-**Low Fuse (0x62):**
-- Internal 8 MHz oscillator
+**Low Fuse (0x84):**
+- Internal 128 kHz oscillator
 - Startup time: 6 CK + 64ms
 - Clock output disabled
 
-**High Fuse (0xDF):**
+**High Fuse (0xDE):**
 - Brown-out detection disabled
 - EEPROM preserved through chip erase
 - Watchdog timer always on: NO
@@ -79,7 +83,7 @@ Using AVR ISP programmer:
 
 ```bash
 # Set fuses (do this once)
-avrdude -c usbasp -p attiny25 -U lfuse:w:0x62:m -U hfuse:w:0xdf:m -U efuse:w:0xff:m
+avrdude -c usbasp -p attiny25 -U lfuse:w:0x84:m -U hfuse:w:0xde:m -U efuse:w:0xff:m
 
 # Flash firmware
 avrdude -c usbasp -p attiny25 -U flash:w:tiny25-xmas-tree.hex:i
@@ -109,6 +113,8 @@ make -f Makefile
 
 ## Power Consumption
 
+![Current Consumption](current-consumption.png)
+
 The firmware uses aggressive power management:
 - Watchdog timer interrupts (~16Hz) for timing
 - Power-down sleep mode between LED updates
@@ -135,14 +141,14 @@ See [LICENSE](LICENSE) file for details.
 ## Assembly Tips
 
 1. Program the ATtiny before soldering (requires ISP header)
-2. Set fuses correctly to use internal 8MHz oscillator
+2. Set fuses correctly to use internal 128KHz oscillator
 3. Test LEDs before final assembly
 4. Insert CR2032 battery last
 5. Optional: Add a small switch to turn off the device
 
 ## Credits
 
-Designed for the holiday season 2025. Perfect as a gift, ornament, or wearable badge!
+Designed for the holiday season 2012/2013. Perfect as a gift, ornament, or wearable badge!
 
 ---
 
